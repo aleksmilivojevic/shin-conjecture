@@ -1,0 +1,898 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,textwidth=6.0in,textheight=8.72in,top=1.13in,headheight=14pt,headsep=18pt,footskip=29pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb,mathtools}
+\usepackage{newtxtext,newtxmath,microtype}
+\usepackage{enumitem,needspace,fancyhdr,xcolor}
+\definecolor{ink}{RGB}{22,67,86}
+\usepackage[colorlinks=true,citecolor=ink,linkcolor=ink,urlcolor=ink,pdftitle={Uniformly small Nijenhuis tensors in every almost complex homotopy class}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textsc{Uniformly small Nijenhuis tensors}}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\sectionmark}[1]{}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Sph}{\mathbb S}
+\newcommand{\Germ}{B\Gamma_n^{\C}}
+\newcommand{\Sp}{\mathrm{Sp}}
+\newcommand{\Id}{\mathrm{id}}
+\newcommand{\Diff}{\mathrm{Diff}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\cof}{\operatorname{cofib}}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\sk}[2]{#1^{(#2)}}
+\newcommand{\sa}{\Sigma^\infty_{\!+}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\bk}{\smallskip\noindent}
+\newcommand{\su}[1]{\par\medskip\noindent\textbf{#1}\enspace}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries Uniformly small Nijenhuis tensors in every\\[3pt]
+almost complex homotopy class\par}
+\end{center}
+\vspace{4pt}
+\begin{abstract}
+On a closed almost complex manifold, each homotopy class contains a structure
+whose Nijenhuis tensor has zero in the uniform closure of its orbit under
+diffeomorphisms isotopic to the identity. The metric is fixed. We arrange that
+the tensor takes values in the tangent planes to surface fibers in disjoint
+coordinate boxes. An expanding embedding of each local base into a small ball
+then gives the required estimate. The appendix gives the topological lifting
+argument used to construct the boxes.
+\end{abstract}
+
+\section{Statement and proof strategy}
+
+For an almost complex structure $J$ write
+\[
+ N_J(X,Y)=[JX,JY]-J[JX,Y]-J[X,JY]-[X,Y].
+\]
+Use any fixed Riemannian metric $g$ on $M$, and take the supremum over
+points and over pairs of $g$-unit vectors. On a compact manifold any two
+continuous fiber norms on $\Lambda^2T^*M\otimes TM$ are uniformly equivalent,
+by compactness of the unit sphere bundle.
+
+\begin{theorem}\label{main}
+Let $(M^{2n},J_0)$ be a closed smooth almost complex manifold. There is a
+smooth $J_*$ homotopic to $J_0$ through almost complex structures and there are
+$\phi_j\in\Diff_0(M)$ such that
+\[
+       \lim_{j\to\infty}\|N_{(\phi_j)_*J_*}\|_{C^0(g)}=0.
+\]
+Here $\Diff_0(M)$ denotes the diffeomorphisms isotopic to the identity.
+\end{theorem}
+
+The question in \cite[\S1]{FSW} asks for a sequence on $M$ without
+prescribing its homotopy class. The orbit assertion uses the freedom to
+choose $J_*$ in the class. No bound on the derivatives of $\phi_j$ or on
+the norms of $(\phi_j)_*J_*$ is asserted. In real dimension two the tensor
+vanishes identically, so assume $n\ge2$ and set $d=2n$.
+
+The construction has two parts. First, suppose on a coordinate region with
+coordinates $(x,v)\in\R^{d-2}\times\R^2$ that projection to $x\in\C^{n-1}$
+is pseudoholomorphic. With $V=\ker dx$, naturality and skew-symmetry give
+\begin{equation}\label{vertical}
+  \operatorname{im} N_J\subset V,\qquad N_J(V,V)=0.
+\end{equation}
+Indeed, $dx\,N_J(X,Y)=N_i(dx\,X,dx\,Y)=0$, and the complex line $V$ has a real basis
+$u,Ju$ with $N_J(u,Ju)=0$. We will spread the $x$ directions out by a factor
+$L$ while shrinking the $v$ directions by an arbitrarily small common factor
+$\delta$. On the mixed terms the factor $\delta$ on the output cancels
+$\delta^{-1}$ on the input. Every surviving term gains at least $L^{-1}$.
+
+Second, we construct one $J_*$ for which such projections exist on disjoint
+boxes covering $\supp N_{J_*}$. We use a holomorphic Haefliger structure
+and the wrinkling theorem of Eliashberg and Mishachev. The wrinkle coordinates
+are real. Section~\ref{sec:repair} explains how to localize the necessary
+corrections so that each one preserves a holomorphic projection.
+
+\section{The estimate in a coordinate box}\label{sec:box}
+
+\begin{lemma}\label{stretch}
+For a closed ball $D\subset\R^r$, an open ball $O\subset\R^{r+2}$ and
+$L\ge1$, there is a smooth embedding $e$ of a neighborhood of $D$ into $O$
+such that $|De\,a|\ge 2L|a|$ on $D$.
+\end{lemma}
+
+\begin{proof}
+Start with a small affine embedding on a slightly larger closed ball.
+At stage $j$ take a smooth orthonormal normal frame $\nu_1,\nu_2$ for the
+current embedding $e$ on this ball, which is contractible. Replace $e$ by
+\[
+ e'(x)=e(x)+\frac{3L}{k}
+       \big(\cos(kx_j)\nu_1(x)+\sin(kx_j)\nu_2(x)\big).
+\]
+For large $k$ this is an embedded normal graph in $O$, by the tubular
+neighborhood theorem. The leading term of $De'-De$ is
+$3L(-\sin(kx_j)\nu_1+\cos(kx_j)\nu_2)\,dx_j$. It is normal to the
+old tangent space. The terms differentiating the frame tend uniformly to zero.
+Consequently
+\[
+ (De')^TDe'=(De)^TDe+9L^2\,dx_j^2+E_j,
+ \qquad \|E_j\|_\infty\le L^2/r
+\]
+after increasing $k$. Choose the frequencies successively, keeping all
+earlier stages fixed. Summing over $j=1,\ldots,r$ gives the claim.
+\end{proof}
+
+\begin{lemma}\label{compress}
+Let $T$ be a smooth tensor of type $\Lambda^2T^*M\otimes TM$ supported in
+the interiors of finitely many disjoint closed rectangular boxes, each
+inside a coordinate chart. Suppose each box has a neighborhood with
+additional coordinates $(x,v)\in\R^{d-2}\times\R^2$ in which
+$\operatorname{im}T\subset\ker dx$ and $T(\ker dx,\ker dx)=0$.
+For every $L\ge1$ there is a $\phi\in\Diff_0(M)$ with
+$\|\phi_* T\|_{C^0(g)}\le C/L$, where $C$ is independent of $L$.
+\end{lemma}
+
+\begin{proof}
+Work in disjoint, slightly larger open rectangular charts in the original
+coordinates. In one such chart choose a Euclidean ball $O$ with compact
+closure in the chart. Apply Lemma~\ref{stretch} with $r=d-2$ on a ball
+containing all the $x$ coordinates of the box in its interior. With a smooth
+orthonormal normal frame of the resulting $e$, define
+\begin{equation}\label{tube}
+      \Phi(x,v)=e(x)+\delta\big(v_1\nu_1(x)+v_2\nu_2(x)\big).
+\end{equation}
+This is an embedding of a neighborhood of the box into $O$ for small
+$\delta>0$. Choose the orientation of the frame to make it orientation
+preserving in the original coordinates. We may take $0<\delta\le1$ so small
+that $\|\delta\sum v_i D\nu_i\|\le 1/2$ there. This choice can depend on $L$.
+
+If $D\Phi(a,b)=w$ and $|w|\le1$, projection onto the tangent space of $e$
+gives $|a|\le1/L$. Normal projection then gives $|b|\le2/\delta$.
+For $w_1,w_2$ of norm at most one, use these bounds on their preimages.
+The output lies in $V=\ker dx$, where $D\Phi$ multiplies lengths by $\delta$
+in the indicated coordinates. If $C_0$ bounds the components of $T$ in
+$(x,v)$, up to a fixed dimensional factor, then
+\begin{equation}\label{est}
+ |(\Phi_*T)(w_1,w_2)|
+ \le C_0\delta\left(\frac{1}{L^2}+\frac{4}{L\delta}\right)
+ \le\frac{5C_0}{L}.
+\end{equation}
+The coordinate comparison with $g$ on $\overline O$ is fixed.
+
+For completeness, $\Phi$ on the box extends to an ambient diffeomorphism
+isotopic to the identity in the larger chart. In the original rectangular
+coordinates let $c$ be the center. Shrink the source of $\Phi$ about $c$,
+obtaining $\Phi(c+\rho(z-c))$ for small $\rho>0$. This last embedding
+is isotopic to its affine linearization, by the family
+\[
+ \Phi(c)+\frac{\Phi(c+\tau\rho(z-c))-\Phi(c)}{\tau},
+ \qquad 0<\tau\le1,
+\]
+extended at $\tau=0$. For small $\rho$ it stays in the chart.
+Connect this small affine embedding to a small positive homothety at $c$
+using convexity of the chart and path connectedness of $GL^+(d,\R)$,
+shrinking further if necessary. Reverse the contractions as appropriate.
+This gives an isotopy from inclusion to $\Phi$ on a neighborhood of the
+box. Cut off its velocity field outside the moving box, keeping it unchanged
+on a neighborhood of the box, and integrate in the chart
+\cite[Ch.~8]{Hirsch}. Disjoint supports allow all these extensions at once.
+The tensor vanishes outside the images of the boxes.
+\end{proof}
+
+\section{From a normal bundle to real wrinkles}\label{sec:wrinkles}
+
+Let $\Gamma_n^\C$ be the groupoid of germs of local biholomorphisms of
+$\C^n$ with its germ topology. The derivative defines a map
+\[
+     \nu:\Germ\longrightarrow BGL_n(\C)\simeq BU(n).
+\]
+The topological input is the following lifting statement. We give its proof
+in the appendix, following the argument in \cite{Open}. The four-dimensional
+case has a separate short proof there.
+
+\begin{proposition}\label{lift}
+Every complex vector bundle of rank $n$ on a CW complex of dimension at
+most $2n$ has a classifying map that lifts up to homotopy through $\nu$.
+\end{proposition}
+
+We first prove Theorem~\ref{main} under the sole assumption that
+$(TM,J_0)$ admits this lift. By the classification and neighborhood
+construction for Haefliger structures \cite{Haef,JL}, there are a smooth
+manifold $W$, a transversely holomorphic foliation $\mathcal F$ on $W$ of
+complex codimension $n$, a smooth map $f_0:M\to W$ and a complex isomorphism
+\[
+ B_0:(TM,J_0)\xrightarrow{\ \cong\ }f_0^*Q,\qquad
+ Q=TW/T\mathcal F .
+\]
+Indeed a cocycle consists of local maps into $\C^n$ with changes given locally
+by fixed biholomorphisms. Glue neighborhoods of their graphs by these changes
+in the second coordinate and take the foliation by constant transverse
+coordinate. This is the neighborhood construction of \cite[\S4, (4.4)]{JL}.
+One may smooth the initial section up to homotopy. Write $I$ for the complex
+structure on $Q$ and $\rho:TW\to Q$ for the quotient.
+
+Apply the foliated wrinkling theorem \cite[Thm.~2.3.1 and \S1.2]{EM} to the
+real bundle epimorphism $B_0$ over $f_0$, taking ordinary wrinkles. It yields
+a map $f:M\to W$ and a regularization of $\rho\,df$ homotopic to $B_0$
+through bundle isomorphisms over a homotopy of maps. Away from finitely many
+disjoint wrinkle neighborhoods $f$ is transverse to $\mathcal F$ and the
+regularization equals $\rho\,df$. In each neighborhood there are real
+coordinates $(y,t)\in\R^{d-1}\times\R$ on a neighborhood $U$ of the closed
+unit disk, and transverse real coordinates $(y,w)$ given by a submersion $q$
+on a neighborhood of $f(U)$, in which
+\begin{equation}\label{model}
+ qf(y,t)=(y,h(y,t)),\qquad h(y,t)=t^3+3(|y|^2-1)t.
+\end{equation}
+Here $dq$ identifies $Q$ with $\R^d$ locally. The regularization replaces
+$h_t=3(t^2+|y|^2-1)$ in the bottom right entry of the derivative by a
+strictly positive function $p$ equal to $h_t$ off a compact subset of $U$.
+We may and do choose
+\begin{equation}\label{bdef}
+       p=h_t+b>0,\qquad 0\le b\in C_c^\infty(U).
+\end{equation}
+Take a large positive constant times a cutoff equal to one on the closed
+disk. Positive choices are joined by convex interpolation.
+
+Every such isomorphism $B$ over a map to $W$ gives an almost complex
+structure $B^{-1}IB$ on $M$. Where $B=\rho\,df$ is invertible this structure
+is integrable, since composing $f$ with holomorphic transverse coordinates
+gives local complex charts. We next modify the regularization so that
+\eqref{vertical} holds on boxes covering the exceptional set.
+
+\section{Localizing the correction}\label{sec:repair}
+
+\begin{proposition}\label{local}
+Under the lifting assumption of Section~\ref{sec:wrinkles}, there is a
+smooth $J_*\simeq J_0$ for which $N_{J_*}$ satisfies the hypotheses of
+Lemma~\ref{compress}.
+\end{proposition}
+
+\begin{proof}
+Work in one model \eqref{model}. We will change $h$ to $H$ by a perturbation
+small in $C^0$ and in $D_y$, allowing large changes of the $t$ derivative.
+A sufficiently small compactly supported change of height is realized by
+a change $f_H$ of $f$ with $q f_H=(y,H)$. Indeed, lift $\partial_w$ through
+$dq$ and flow from $f(y,t)$ for time $H(y,t)-h(y,t)$. Only a neighborhood of
+a fixed compact set is used. In the $q$ coordinates the reduced derivative
+of $f_H$ is exactly $d(y,H)$.
+
+\su{Local projections.}
+Fix $z_0=(y_0,t_0)\in\supp b$ and put $a_0=(y_0,h(z_0))$.
+Near $f(z_0)$ any holomorphic transverse chart factors as $\chi\circ q$
+for a local real diffeomorphism $\chi$ to $\C^n$. Choose a complex-linear
+surjection $\pi:\C^n\to\C^{n-1}$ with kernel the complex span of
+$D\chi_{a_0}(\partial_w)$. Set $P=\pi\chi$. Thus $DP$ has real rank $d-2$
+and $P_w(a_0)=0$. In particular $D_yP(a_0)$ is surjective.
+Choose a real linear form $\ell$ on $\R^{d-1}$ so that
+\[
+        A=\begin{pmatrix}D_yP(a_0)\\ \ell\end{pmatrix}
+\]
+is invertible, using real coordinates on $\C^{n-1}$. Choose a smooth real
+vector field $V=(V_y,V_w)$ in $\ker DP$ with $V(a_0)=\partial_w$.
+For example use $(D\chi)^{-1}D\chi_{a_0}(\partial_w)$.
+
+On a sufficiently small open rectangular box about $z_0$, closeness of
+$H,D_yH$ to $h,D_yh$ in the uniform norm implies both properties below.
+\begin{align}
+ \lambda(y,t)&=V_w(y,H)-D_yH\,V_y(y,H)>1/2,\label{lambda}\\
+ (y,t)&\longmapsto \big(P(y,H(y,t)),\ell(y),t\big)
+                     \quad\text{is a coordinate map.}\label{coordinate}
+\end{align}
+For the second assertion, on each $t$ slice the derivative in $y$ of the
+first $d-1$ real coordinates is uniformly close to $A$, since $P_w(a_0)=0$.
+Arrange that after multiplying by $A^{-1}$ on the left it differs from the
+identity by less than $1/2$ in operator norm. The mean value estimate on
+the convex slice gives injectivity, and the final $t$ coordinate separates
+the slices. Neither estimate requires control of $H_t$.
+
+\su{Disjoint supports.}
+Use finitely many such boxes $U_\alpha=Y_\alpha\times I_\alpha$ and a
+partition of unity to write $b=\sum_\alpha b_\alpha$ with
+$0\le b_\alpha\in C_c^\infty(U_\alpha)$. Index the corresponding choices
+by $\alpha$. Extend the $b_\alpha$ by zero. Subdivide the real $t$ axis into
+intervals $I_k$ of length $\epsilon$, retaining those meeting the projection
+of $\supp b$. Define
+\[
+ c_{\alpha k}(y)=\int_{I_k} b_\alpha(y,t)\,dt,\qquad
+ \beta_{\alpha k}(y,t)=c_{\alpha k}(y)\eta_{\alpha k}(t),
+\]
+where $\eta_{\alpha k}$ are nonnegative smooth bumps of integral one
+supported in mutually disjoint subintervals of $\operatorname{int} I_k$,
+one per $\alpha$ in each $I_k$. Omit zero terms.
+For sufficiently small $\epsilon$, the closure of each active $I_k$
+for $\alpha$ lies in $I_\alpha$, by compact containment of $\supp b_\alpha$.
+Thus the $\beta_{\alpha k}$ are supported in interiors of pairwise disjoint
+closed rectangular boxes $K_{\alpha k}\subset U_\alpha$. Indeed take a
+slightly enlarged interval around each bump and a closed rectangle in
+$Y_\alpha$ containing the projection of $\supp b_\alpha$ in its interior.
+These boxes can themselves be enlarged slightly while staying disjoint.
+
+Let $\beta=\sum_{\alpha,k}\beta_{\alpha k}$ and set
+\begin{equation}\label{newheight}
+ H(y,t)=h(y,t)+\int_{-\infty}^{t}(b-\beta)(y,u)\,du .
+ \qquad\text{Then}\qquad H_t=p-\beta .
+\end{equation}
+The integral vanishes over every complete interval $I_k$, separately for
+each $\alpha$. The change is consequently supported in a fixed compact
+subset of $U$. Moreover
+\[
+ \|H-h\|_\infty+\|D_yH-D_yh\|_\infty
+ \le 2\epsilon\sum_\alpha
+       \big(\|b_\alpha\|_\infty+\|D_y b_\alpha\|_\infty\big).
+\]
+Only the current interval contributes. For the differentiated bumps use
+$\|D_y c_{\alpha k}\|_\infty\le\epsilon\|D_y b_\alpha\|_\infty$ and
+$\int\eta_{\alpha k}=1$. Fix $\epsilon$ small enough for all the local
+charts and estimates above. In particular $f_H$ stays in the chosen
+transverse charts on the boxes.
+
+\su{A correction in a complex line.}
+Write $F=(y,H)$. In the real trivialization by $dq$, define $B$ over $f_H$
+by $dF$ off the boxes, and on a box $K_{\alpha k}$ by
+\begin{equation}\label{repair}
+       B=dF+\frac{\beta_{\alpha k}}{\lambda_\alpha}\,
+                   V_\alpha(F)\otimes dt .
+\end{equation}
+All corrections vanish near the box boundaries. The first $d-1$ columns
+of $B$ are $(e_i,H_{y_i})$. The determinant obtained by adjoining a last
+column $v=(v_y,v_w)$ is $v_w-D_yH\,v_y$. Thus
+\[
+       \det B=H_t+\beta_{\alpha k}=p>0
+\]
+on the box, and $\det B=H_t=p$ elsewhere in $U$. This also shows that
+we can interpolate $V_\alpha/\lambda_\alpha$ to $\partial_w$ linearly
+in \eqref{repair}, keeping determinant $p$. We then have the matrix
+$\left(\begin{smallmatrix}1&0\\ D_yH&p\end{smallmatrix}\right)$ with
+identity upper left block. Interpolating $H$ back to $h$ in this matrix
+and in the underlying map gives the original regularization. Everything is
+fixed off a compact subset of $U$.
+
+Finally put $J_*=B^{-1}IB$, using the unmodified reduced derivative off the
+wrinkle neighborhoods. The preceding homotopies and the wrinkling theorem
+give $J_*\simeq J_0$. On each box take
+\[
+        x=P_\alpha F,\qquad v=(\ell_\alpha(y),t).
+\]
+These are coordinates by \eqref{coordinate}. The equality
+$DP_\alpha V_\alpha=0$ gives $dx=DP_\alpha(F)B$. In the trivialization by
+$dq$, holomorphicity of $\pi_\alpha\chi_\alpha$ in transverse coordinates
+now gives
+\[
+     dx\,J_* = DP_\alpha(F) I B = i\,DP_\alpha(F)B=i\,dx.
+\]
+This proves \eqref{vertical} throughout the box. Outside the union of the
+supports of the $\beta_{\alpha k}$ the reduced derivative is invertible and
+induces $J_*$ locally. Thus $\supp N_{J_*}$ lies in the union of the box
+interiors, as claimed.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Proposition~\ref{lift} applies to $(TM,J_0)$. Use Proposition~\ref{local}
+once, then Lemma~\ref{compress} with $T=N_{J_*}$ and $L=j$. Naturality
+under diffeomorphisms gives
+\[
+     \|N_{(\phi_j)_*J_*}\|_{C^0(g)}
+       =\|(\phi_j)_*N_{J_*}\|_{C^0(g)}\le C/j.
+\]
+All choices in $J_*$ precede the choice of $j$. Uniform convergence also
+gives convergence in every fixed $L^p$ norm, $1\le p<\infty$.
+\end{proof}
+
+\clearpage
+\appendix
+\section{The holomorphic Haefliger lift}\label{app:lift}
+
+This appendix proves Proposition~\ref{lift}. The general argument is adapted
+from the manuscript \cite{Open} and is included because a lift in the top
+dimension $2n$ is important here. The geometric construction in
+Sections~\ref{sec:box}--\ref{sec:repair} is independent of the method used
+to obtain the lift.
+
+Write $G=U(n)$, $B=BG$, and use the Schubert cell structure on $B$.
+By cellular approximation it suffices to lift the inclusion
+$X=\sk B{d}\hookrightarrow B$ for $d=2n$. Replace $\nu$ by a fibration
+$E\to B$ with fiber $F$. We use the connectivity theorem of Landweber
+and Adachi, in the form that $F$ is $n$-connected
+\cite{Land,Ad,JL,Sam}. See in particular the beginning of the proof of
+\cite[Thm.~7.1]{JL} and \cite[Thm.~1.4]{Sam}.
+
+\subsection{Holomorphic actions and the case of real dimension four}
+
+We use a simple source of lifts. Let a complex torus $H=(\C^\times)^a$
+act holomorphically on an open subset $U\subset\C^{n+a}$, with infinitesimal
+action injective everywhere. Let $T$ be its compact torus. Then $ET\times_T U$
+has a holomorphic Haefliger structure with normal bundle
+\begin{equation}\label{quot}
+         ET\times_T\big(TU/(U\times\operatorname{Lie}H)\big).
+\end{equation}
+In fact the complex orbit directions define a regular holomorphic foliation.
+Take local holomorphic flow boxes on $U$. For a change of box accompanied
+by $t\in T$, apply $t$ to a local transversal and project along the target
+plaques. This gives a germ of a local biholomorphism. Near a given arrow
+$(t_0,u_0)$ the factor $tt_0^{-1}$ moves points only within the target
+plaques after shrinking the boxes. Thus the same local biholomorphism works
+for all nearby arrows, evaluated at their respective source points. This is
+continuity in the germ topology. Composition holds by plaque preservation.
+Using local trivializations of $ET$ gives the stated cocycle, whose derivative
+is \eqref{quot}. The orbit subbundle is equivariantly trivial because $H$ is
+abelian. At a point fixed by a discrete subgroup $A\subset T$, restriction
+along the resulting section over $BA$ gives the germs of the action of $A$
+on a local transversal.
+
+\su{A short proof when $n=2$.}
+The unique possible obstruction through dimension four is the universal
+primary obstruction in $H^4(BU(2);\pi_3 F)$. Write it as
+$u c_1^2+v c_2$, with $u,v\in\pi_3 F$, using the even Schubert cells.
+It vanishes on every bundle with a lift. Compare also
+\cite[Cor.~1.6]{Sam}.
+
+Take $U=\C^3\setminus\{0\}$ and the $\C^\times$ action of weights
+$(1,1,r)$ for $r=1,2,3$. Pull the Borel family back to
+$\C P^2\subset BS^1$. A section exists since the fiber is $4$-connected.
+By \eqref{quot}, the normal bundle over $\C P^2$ has total Chern class
+$(1+x)^2(1+rx)$, where $x$ generates $H^2(\C P^2;\Z)$ up to sign.
+The pairs of coefficients of $x^2$ in $(c_1^2,c_2)$ are
+\[
+           (9,3),\qquad(16,5),\qquad(25,7).
+\]
+The first two rows have determinant $-3$, and the last two have determinant
+$-13$. Hence both $3$ and $13$ annihilate $u,v$, so $u=v=0$. This completes
+the four-dimensional argument without the stable constructions below.
+
+\subsection{A stable obstruction and a specified division}
+
+For a space $Z$ use the symmetric monoidal stable category
+$\mathrm{Fun}(Z,\Sp)$ of local systems of spectra with pointwise smash
+product. Write $[P,Q]_Z$ for homotopy classes of maps there, and $\Sph$ for
+the constant sphere. All fibers, cofibers and sections in what follows are
+derived. Let $\mathcal U$ be the system with fiber $\sa E_b$ at $b\in B$.
+Set
+\[
+ D_0=\cof(\mathcal U\xrightarrow{\epsilon}\Sph),\qquad
+ D=\tau_{\le d}D_0,\qquad e:\Sph\longrightarrow D
+\]
+using collapse, fiberwise Postnikov truncation and the resulting cofiber map.
+
+\begin{lemma}\label{stable}
+It suffices to prove that $[e|_X]$ vanishes after localization at every prime.
+\end{lemma}
+\begin{proof}
+Sections over the finite complex $X$ commute with localization by cell
+induction and exactness. Thus local vanishing gives integral vanishing.
+The truncation fiber has no homotopy groups through $d$. Taking sections
+over $X$ loses at most $d$ degrees of connectivity, so
+$[\Sph,D_0]_X\to[\Sph,D]_X$ is injective. Hence the identity lifts through
+$\epsilon$ over $X$ with a specified homotopy of its augmentation to the
+identity. There is a natural map from $E$ to the space of these lifts
+fiberwise, sending a point to its stable class. After choosing a point in
+a single fiber this is the stabilization
+$F\to\Omega^\infty\Sigma^\infty F$ for pointed $F$. It is
+$(2n+1)$-connected by Freudenthal. The stable lift therefore gives a section
+of $E$ over $X$ by obstruction theory.
+\end{proof}
+
+Fix a prime $p$, localize spectra at $p$, and put
+\[
+ b=n!,\qquad m=p^{1+(d+1)v_p(b)},\qquad
+ R=\cof(D\xrightarrow{m}D),\qquad
+ L=\fib(\Sph\xrightarrow{\bar e}R),
+\]
+where $\bar e$ is the reduction of $e$. The groups $\pi_iR$ vanish outside
+$[1,d+1]$ and are killed by $m^2$, by the cofiber sequence and connectivity.
+A \emph{splitting} means a lift of the identity through $L\to\Sph$,
+including its augmentation homotopy. Equivalently it is a nullhomotopy
+of $\bar e$. It gives a class $a\in[\Sph,D]_B$ satisfying
+\begin{equation}\label{division}
+                         ma=[e].
+\end{equation}
+Indeed the fiber of $D\to R$ is $D$ mapping to $D$ by $m$. The pair
+consisting of $e$ and the chosen nullhomotopy represents $a$ in this fiber.
+If the nullhomotopy restricts on a test space to the reduction of a
+nullhomotopy of $e$, then $a$ restricts to zero there. A genuine lift through
+$\nu$ supplies just such a nullhomotopy of $e$ by the cofiber construction.
+
+Two splittings differ by a class in $[\Sph,\Omega R]$. It is enough to
+compare their maps to $L$ in the homotopy category. In fact the space of
+maps to $L$ with invertible augmentation is equivalent to the product of
+the splitting space and the space of automorphisms of $\Sph$, by composing
+with the inverse of the augmentation. This explains why the normalization
+in the next lemma keeps track of the required homotopy.
+
+\subsection{Compatibility on finite subgroups}
+
+Let $T=U(1)^n$, let $N=T\rtimes\mathfrak S_n$ be its normalizer in $G$,
+and put $T_s=T[p^s]$. A superscript $\delta$ means the discrete topology.
+The germs at zero of linear transformations give lifts for every discrete
+subgroup of $G$, hence splittings called flat splittings below. Conjugation
+by a fixed $g\in G$ gives an isomorphism of the germ actions by that same
+linear germ, over the corresponding conjugation homotopy in $BG$.
+
+\begin{lemma}\label{compat}
+There is a splitting over $B$ that restricts to the flat splitting on
+$BT_s$ for every $s$.
+\end{lemma}
+
+\begin{proof}
+The map $B(T^\delta)\to BT$ is a mod $p$ homology equivalence. Its fiber,
+computed using the universal covering of the torus, is
+$K((\R^n)^\delta,1)$. The positive integral homology of this fiber consists
+of exterior powers over $\Z$ of a rational vector space, as one sees by
+filtered passage from the finitely generated subgroups. These groups are
+uniquely divisible. Comparison over $B\mathfrak S_n$ now gives a mod $p$
+homology equivalence $B(N^\delta)\to BN$. Its relative cohomology vanishes
+for all constant coefficients killed by $m^2$, by filtering by powers of $p$.
+The homotopy groups of $R$ are pulled back from the simply connected $B$.
+Postnikov induction therefore gives an equivalence of section spectra of
+$R$ on these two normalizer spaces. It follows that the flat nullhomotopy
+of $\bar e$ on $B(N^\delta)$ extends to $BN$ up to homotopy.
+
+The map $BN\to B$ has fiber $K=G/N$. Let $\mathcal V$ be its fiberwise
+suspension spectrum with disjoint basepoint, with collapse
+$\epsilon_{\mathcal V}:\mathcal V\to\Sph$. By adjunction the splitting
+on $BN$ gives $v:\mathcal V\to L$ over the collapse. The fibers of
+$\mathcal V$ are finite spectra. Their duals assemble into a dual for
+$\mathcal V$ by taking the duals of inverse transport maps. Take the parametrized
+transfer
+\[
+ t:\Sph\xrightarrow{\rm coev}\mathcal V^\vee\wedge\mathcal V
+ \xrightarrow{1\wedge\Delta}
+ \mathcal V^\vee\wedge\mathcal V\wedge\mathcal V
+ \xrightarrow{{\rm ev}\wedge1}\mathcal V
+\]
+with the diagonal coaction. The composite $\epsilon_{\mathcal V}t$ has
+fiberwise degree $\chi(K)=1$, since $G/T$ has $n!$ Schubert cells of even
+dimension and covers $K$ with degree $n!$. Hence it is an equivalence.
+Use $vt(\epsilon_{\mathcal V}t)^{-1}$ as the splitting over $B$.
+
+To check its restriction to $BA$ with $A=T_s$, view the pulled back family
+as the $A$-space $K$. By equivariant triangulation \cite{Ill}, it has a
+finite $A$-CW decomposition. In $\mathrm{Fun}(BA,\Sp)$ the map $t$ is the
+alternating sum over cells of the transfers of their center orbits $A/H$
+followed by the maps of these orbits into $K$. Here is the additivity
+argument. On each subcomplex $Z$ take the trace of the coaction
+$Z\to Z\times K$ after adjoining basepoints and stabilizing. The coefficient
+object is always $\mathcal V$. Trace is additive for a pushout of these
+objects with coaction by \cite[Thm.~5.27 and proof of Lemma~6.4]{CCRY}.
+On a cell $A/H\times D^j$, the coefficient map contracts equivariantly to
+the center orbit, and the same contraction works on the attaching sphere
+as a map into $K$. Thus the disk and its boundary contribute the orbit
+transfer with respective multiplicities $1$ and $\chi(S^{j-1})$. Their
+difference is $(-1)^j$. This computation takes place before taking homotopy
+orbits.
+
+Let $z:\Sph\to L$ denote the flat splitting on $BA$. For a center $gN$
+with stabilizer $H\subset A$, the corresponding map $BH\to BN$ comes
+from $h\mapsto g^{-1}hg$ in $N^\delta$. The comparison over $BG$ is induced
+by $g$. Conjugation of the linear germs therefore identifies the splitting
+on this orbit with the restriction of $z$, over precisely that comparison.
+By adjunction the maps $v$ and $z\epsilon_{\mathcal V}$ agree up to homotopy
+after precomposition with the suspension spectrum of this orbit. The cell
+sum gives $vt=z\epsilon_{\mathcal V}t$ in homotopy classes. Normalization
+proves the claim.
+\end{proof}
+
+\subsection{Detecting the chosen splitting}
+
+Put $P=\sk{(BT)}{d}$ in the product cell structure on
+$BT=(\C P^\infty)^n$, and $A_s=\sk{(BT_s)}{d}$. Use nested bar complexes
+for the finite groups. Cellular approximation of the map from their union
+to $BT$ gives compatible maps $i_s:A_s\to P$.
+
+\begin{lemma}\label{detect}
+For $s$ sufficiently large, depending only on $d,p,m$, restriction
+\[
+               [\Sph,W]_P \longrightarrow [\Sph,i_s^*W]_{A_s}
+\]
+is injective for every system $W$ on $P$ whose homotopy groups are killed
+by $m^2$ and vanish outside $[0,d]$.
+\end{lemma}
+
+\begin{proof}
+First fix an abelian group $C$ killed by $m^2$. For the map $BT_s\to BT$
+use the relative cohomology of its mapping cylinder pair. The fiber of
+$BT_s\to BT$ is $T/T_s$. The relative Serre spectral sequence has
+coefficient groups
+\[
+  H^j(\operatorname{Cone}(T/T_s),T/T_s;C)
+             =\widetilde H^{j-1}(T/T_s;C)
+\]
+in positive degrees and zero in degree zero. Under $s\mapsto s+k$ the map
+of quotient tori is multiplication by $p^k$ in the standard identifications.
+It induces multiplication by $p^{ki}$ in cohomological degree $i>0$.
+Choose $p^k$ divisible by $m^2$. The resulting pullback from stage $s+k$
+to stage $s$ is zero on the second page. By the finite filtration in total
+degrees through $d$, a composite of $d+2$ such pullbacks is zero on relative
+cohomology through $d$, uniformly in $C$.
+
+The cellular mapping cone has cochains
+$C^j(BT;C)\oplus C^{j-1}(BT_s;C)$ in degree $j$. Since $BT$ has no
+$(d+1)$-cells, restriction to $(P,A_s)$ is an isomorphism on relative
+cohomology through degree $d$.
+This proves the same uniform vanishing for the maps between the skeletal
+pairs. Now take the fiber of the restriction of section spectra of $W$
+from $P$ to $A_s$. Filter by the Postnikov tower of $W$. Its successive
+layers have $\pi_0$ given by $H^j(P,A_s;\pi_j W)$ for $0\le j\le d$,
+since $P$ is simply connected. A further composite of $d+1$ of the preceding
+blocks is therefore zero on the relative $\pi_0$ by the exact sequences of
+the filtration. For sufficiently large $s$ the map to stage $1$ is zero.
+Every class in the kernel in the statement comes from this relative group,
+so is zero by naturality.
+\end{proof}
+
+Fix the splitting of Lemma~\ref{compat} and the resulting $a$ of
+\eqref{division}. Fix $s$ from Lemma~\ref{detect}. We will realize a map
+$g:P\to B$ on which this particular division vanishes. Write $x_i$ for
+the standard characters of $T$ and also for their first Chern classes.
+
+\begin{lemma}\label{test}
+Let $w_1,\dots,w_{2n}$ be integral characters of $T$ such that every $n$
+are independent over $\Q$ and
+\begin{equation}\label{congs}
+       w_i\equiv x_i,\qquad w_{n+i}\equiv0\pmod{p^s}
+       \qquad (1\le i\le n).
+\end{equation}
+There is a $g:P\to B$ with
+\[
+     [g^*\gamma_n]=\sum_{j=1}^{2n}[L_{w_j}]-n\ \text{ in }K^0(P),
+     \qquad g^*a=0 ,
+\]
+where $\gamma_n$ is universal and $L_w$ is the line of character $w$.
+\end{lemma}
+
+\begin{proof}
+Act on $\C^{2n}$ with these weights by the complexification of $T$.
+Let $U$ consist of points with at least $n$ nonzero coordinates. Its
+complement is a finite union of coordinate subspaces of complex codimension
+$n+1$, so $U$ is $2n$-connected by transversality. Independence gives full
+orbit rank everywhere on $U$. Choose a section of $ET\times_T U$ over $P$.
+Pullback of \eqref{quot} along this section gives $g$, the bundle formula
+and a genuine lift of $g$.
+
+Over $A_s$ the section can be homotoped through sections to the choice
+\[
+                         (0,\ldots,0,1,\ldots,1)
+\]
+with $n$ final ones, after identifying the family along the homotopy in the
+cellular approximation. This point is fixed by $T_s$ by \eqref{congs},
+and $2n$-connectivity of $U$ gives the homotopy on the $d$-skeleton.
+The last $n$ coordinates are the orbit tangent space there. The slice
+where they equal one carries the standard linear $T_s$-action on the
+first $n$ coordinates. Thus the lift on $A_s$ identifies with the flat
+lift, including the comparison of the derivative maps.
+
+Compare the reduction of the nullhomotopy of $g^*e$ given by the genuine
+lift with the chosen nullhomotopy of $g^*\bar e$. Their difference is in
+$[\Sph,g^*\Omega R]_P$ and restricts to zero on $A_s$ by
+Lemma~\ref{compat}, using the same homotopy of bundle maps for both.
+Lemma~\ref{detect} applies to $g^*\Omega R$, so the difference vanishes.
+The fiber description in \eqref{division} proves $g^*a=0$.
+\end{proof}
+
+\subsection{Extending the test bundle}
+
+Put $h=n(n-1)$, choose $k>h+d+2$ and choose an even $\ell>k+n+3$.
+Write $P_\ell=\sk{(BT)}{\ell}$. We need to continue the test bundle to
+$P_\ell$ to estimate the homology of the fiber of its classifying map.
+
+\begin{lemma}\label{extend}
+The characters in Lemma~\ref{test} can be chosen so there is a map
+$g_\ell:P_\ell\to B$ extending $g$ up to homotopy, with
+\[
+      g_\ell^*c_i=e_i(w_1,\ldots,w_{2n})\quad(1\le i\le n),
+      \qquad g_\ell^*a=0 .
+\]
+Here $e_i$ denotes an elementary symmetric polynomial.
+\end{lemma}
+
+\begin{proof}
+The universal Chern map $c:B\to\prod_{i=1}^n K(\Z,2i)$ is a rational
+equivalence between simply connected spaces of finite type. Its fiber
+is simply connected by the isomorphism on $\pi_2$ and has finite homotopy
+groups. On $BT\times B(U(1)^{2n})$ take the first $n$ elementary symmetric
+classes of
+\[
+            x_1+y_1,\ldots,x_n+y_n,y_{n+1},\ldots,y_{2n},
+\]
+where $y_j$ are the extra coordinates. The corresponding map to the
+product of Eilenberg--Mac Lane spaces has the standard lift along
+$BT\times\{*\}$. Lift it relatively through the $\ell$-skeleton, allowing
+precomposition with multiplication on the second factor. At each stage
+the relative obstruction has finite constant coefficients. By the even
+cell structure the relative groups are spanned by monomials of positive
+$y$-degree with those coefficients. Multiplication by their exponent on
+the second factor kills the obstruction. Cellular representatives pull
+back the partial lift, which can then be extended one dimension further.
+Only finitely many steps occur. After another multiplication the total
+multiplier $M$ is divisible by $p^s$.
+
+Substitute arbitrary integral linear forms $l_j(x)$ for the $y_j$ by a
+cellular approximation of the graph map. This gives characters $x_i+M l_i$
+and $M l_{n+i}$. Such tuples are Zariski dense in the space of all tuples,
+so we can avoid the finitely many vanishing determinants simultaneously.
+The resulting rank $n$ bundle on $P$ has the same Chern classes as the
+one in Lemma~\ref{test}. It is stably isomorphic to it by the rational
+Chern character and torsion-freeness of $K^0(P)$, the latter by even cells.
+Stable isomorphism implies isomorphism here by the connectivity of
+$BU(n)\to BU$ on a $2n$-complex. Finally restriction of sections in degree
+zero for $g_\ell^*D$ from $P_\ell$ to $P$ is injective because $D$ is
+$d$-truncated and all relative cells have dimension greater than $d$.
+This proves the vanishing for $a$.
+\end{proof}
+
+\begin{lemma}\label{flag}
+The homotopy fiber of $g_\ell$ has free $\Z_{(p)}$-homology through
+degree $k+1$, with ranks in that range given by the coefficients of
+$\prod_{u=1}^n(1+t^2+\cdots+t^{2u-2})$. In particular they vanish for
+$h<i\le k+1$ and their alternating sum is $n!$.
+\end{lemma}
+
+\begin{proof}
+For $\xi=g_\ell^*\gamma_n$ take the tower of spaces $Z_j$ of ordered
+orthonormal $j$-frames, starting at $Z_0=P_\ell$. The last space $Z_n$
+models the homotopy fiber. The sphere bundle $Z_j\to Z_{j-1}$ for
+$u=n-j+1$ is the unit sphere of the rank $u$ complement. Its Euler
+class is the pullback of $c_u(\xi)$ since the framed subbundle is trivial.
+Modulo $p$ this is $\sigma_u=e_u(x_1,\dots,x_n)$ by \eqref{congs}.
+The sequence $\sigma_n,\ldots,\sigma_1$ in $S=\F_p[x_1,\ldots,x_n]$ is
+a homogeneous system of parameters, since the simultaneous vanishing of the
+elementary symmetric functions forces all the roots to be zero. Hence it is
+regular by the Cohen--Macaulay property of $S$. The Gysin sequences inductively give
+\[
+ H^q(Z_j;\F_p)=\big(S/(\sigma_n,\ldots,\sigma_{n-j+1})\big)^q,
+                       \qquad q\le\ell-j .
+\]
+Indeed, the multiplication by $\sigma_u$ from degree $q-2u+1$ to $q+1$
+on $Z_{j-1}$ is injective in this range, leaving the quotient in degree
+$q$. The final Hilbert series is
+\[
+       \prod_{u=1}^n\frac{1-t^{2u}}{1-t^2}
+            =\prod_{u=1}^n(1+t^2+\cdots+t^{2u-2}).
+\]
+This calculation covers degree $k+2$. The spaces have finite CW type.
+Any $p$-torsion in integral homology through $k+1$ would contribute in two
+adjacent mod $p$ degrees, contradicting vanishing in odd degrees. This
+proves the assertion by universal coefficients.
+\end{proof}
+
+\subsection{Transfer from a finite range of homology}
+
+The calculation in Lemma~\ref{flag} controls only a range of degrees. The
+following argument uses exactly that information.
+
+\begin{lemma}\label{partial}
+Let $Z$ be a connected finite $d$-complex and $q:Y\to Z$ a fibration.
+Suppose through degree $k+1$ the fibers have finitely generated free
+$\Z_{(p)}$-homology, concentrated there in degrees $0,\ldots,h$, where
+$k>h+d+2$. Let $b$ be the alternating sum of these ranks. For a connective
+system $D'$ of $p$-local spectra over $Z$ and $u\in[\Sph,D']_Z$ with
+$q^*u=0$, one has $b^{d+1}u=0$.
+\end{lemma}
+
+\begin{proof}
+Write $\mathcal A$ for the $p$-local system with fiber $\sa Y_z$.
+We first construct $j:\mathcal P\to\mathcal A$ with fibers finite
+$p$-local cell spectra in dimensions $0,\ldots,h$ and with cofiber
+having vanishing homotopy through $k$.
+
+At one point start with $0\to\mathcal A_z$. Suppose the current cofiber
+$C$ is $i$-connective, in the convention $\pi_j C=0$ for $j<i$. By stable
+Hurewicz, represent a basis of $H_i(C;\Z_{(p)})$ by a wedge of $i$-spheres
+mapping to $C$. Attach the corresponding $i$-cells to the current source
+via the boundary maps, using the relative classes to extend the map to
+$\mathcal A_z$. Equivalently take the homotopy pullback of
+$\mathcal A_z\to C$ along this wedge of spheres. The new cofiber is the
+cofiber of the wedge mapping to $C$, so its homology in degree $i$ vanishes
+and all higher homology is unchanged. Induct from $0$ through $h$. The
+resulting connective cofiber has zero homology through $k$, hence zero
+homotopy through $k$ by stable Hurewicz.
+
+To make this choice over $Z$, consider the space of such arrows to
+$\mathcal A_z$ with equivalences over $\mathcal A_z$ as morphisms. It is
+functorial under equivalences of the target. For two objects
+$P_1\to\mathcal A_z\leftarrow P_2$, the space of arrows between them in
+the slice is the homotopy fiber over the first map of
+\[
+       \Map(P_1,P_2)\longrightarrow\Map(P_1,\mathcal A_z).
+\]
+Every such arrow induces an isomorphism in all $\Z_{(p)}$-homology groups
+by the bound on the cell dimensions. It is therefore an equivalence since
+the spectra are connective and $p$-local. The displayed map of spaces is at
+least $(k-h)$-connected by the cofiber bound and the cell filtration of
+$P_1$. Hence the space of choices is nonempty and at least
+$(k-h)$-connected, by its path spaces. Obstruction theory gives a section
+over $Z$. This constructs $j$ with $\mathcal P$ fiberwise dualizable.
+
+The left adjoint $q_!$ of pullback takes the homotopy colimit over each
+fiber. Since smashing preserves colimits, the projection formula gives
+\[
+       1_{\mathcal A}\wedge u=q_!q^*u=0.
+\]
+Thus $(j\wedge1)(1_{\mathcal P}\wedge u)=0$. The map
+\[
+ [\mathcal P,\mathcal P\wedge D']_Z
+       \longrightarrow [\mathcal P,\mathcal A\wedge D']_Z
+\]
+is injective. Indeed the cofiber of $j$ is $(k+1)$-connective, smashing
+with $D'$ preserves this bound, mapping out of $\mathcal P$ costs at most
+$h$ degrees, and taking sections costs at most $d$ more. The cofiber of
+the map of mapping spectra is therefore at least
+$(k+1-h-d)$-connective.
+
+It follows that $1_{\mathcal P}\wedge u=0$. Taking the trace over
+$\mathcal P$ gives
+\[
+      u\,\chi_Z(\mathcal P)=0,\qquad
+      \chi_Z(\mathcal P)=\tr_{\mathcal P}(1_{\mathcal P})
+                         \in[\Sph,\Sph]_Z .
+\]
+Its fiberwise degree is $b$, computed on rational homology since
+$\Z_{(p)}\hookrightarrow\Q$. Write $\chi_Z(\mathcal P)=b+\alpha$.
+Then $\alpha$ vanishes on the zero-skeleton, and $\alpha^{d+1}=0$ by
+multiplicativity of the skeletal filtration of stable cohomotopy.
+Explicitly, a cellular approximation to the $(d+1)$-fold diagonal lands
+in the union of products having a zero-dimensional factor. The external
+product of $d+1$ relative classes vanishes there. Consequently
+$b^{d+1}u=(-1)^{d+1}u\alpha^{d+1}=0$.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Proposition~\ref{lift}]
+Homotopy pull back $g_\ell:P_\ell\to B$ along $X\hookrightarrow B$. By
+Lemma~\ref{extend}, $a|_X$ pulls back to zero on the resulting total space.
+The fibers have the homology in Lemma~\ref{flag}, so Lemma~\ref{partial}
+with $D'=D|_X$ gives $(n!)^{d+1}a|_X=0$. In $\Z_{(p)}$ the integer $m$
+is a multiple of $(n!)^{d+1}$. By \eqref{division},
+$[e|_X]=m a|_X=0$ at this prime. Lemma~\ref{stable} finishes the proof.
+\end{proof}
+
+\noindent
+The use of the specified division in Lemma~\ref{test} is essential. For
+example, a nonzero element of order $p$ in $\Q/\Z$ is divisible by every
+power of $p$. Bounds on the order of $e$ and divisibility of $e$ alone
+would therefore be insufficient.
+
+\begingroup
+\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{3pt}
+\bibitem{Ad} M. Adachi, A note on complex structures on open manifolds,
+\emph{J. Math. Kyoto Univ.} \textbf{17} (1977), 35--46.
+\bibitem{CCRY} S. Carmeli, B. Cnossen, M. Ramzi and L. Yanovski,
+\href{https://doi.org/10.1017/fms.2025.23}{Characters and transfer maps via categorified traces},
+\emph{Forum Math. Sigma} \textbf{13} (2025), e93.
+\bibitem{EM} Y. Eliashberg and N. M. Mishachev, Wrinkling of smooth
+mappings III. Foliations of codimension greater than one,
+\emph{Topol. Methods Nonlinear Anal.} \textbf{11} (1998), 321--350.
+\bibitem{FSW} L. Fernandez, T. Shin and S. O. Wilson,
+\href{https://doi.org/10.1515/coma-2020-0122}{Almost complex manifolds with small Nijenhuis tensor},
+\emph{Complex Manifolds} \textbf{8} (2021), 329--335.
+\bibitem{Haef} A. Haefliger, Homotopy and integrability,
+\emph{Lecture Notes in Math.} \textbf{197} (1971), 133--163.
+\bibitem{Hirsch} M. W. Hirsch, \emph{Differential Topology}, Graduate Texts
+in Mathematics \textbf{33}, Springer, 1976.
+\bibitem{Ill} S. Illman, Smooth equivariant triangulations of $G$-manifolds
+for $G$ a finite group, \emph{Math. Ann.} \textbf{233} (1978), 199--220.
+\bibitem{JL} H. Jacobowitz and P. Landweber,
+\href{https://arxiv.org/abs/1405.1746}{CR structures on open manifolds},
+arXiv:1405.1746.
+\bibitem{Land} P. S. Landweber, Complex structures on open manifolds,
+\emph{Topology} \textbf{13} (1974), 69--75.
+\bibitem{Sam} F. Samuelsen,
+\href{https://arxiv.org/abs/2504.10610v4}{On the homology of $B\Gamma_n^\C$ and its application to complex structures on open manifolds},
+arXiv:2504.10610v4.
+\bibitem{Open} \href{https://github.com/aleksmilivojevic/open-almost-complex-is-complex/blob/main/complex_structures.tex}{\emph{Complex Structures on Open Almost Complex Manifolds}},
+manuscript, Theorem 2 and its proof.\\
+\url{https://github.com/aleksmilivojevic/open-almost-complex-is-complex}
+\end{thebibliography}
+\endgroup
+\end{document}
